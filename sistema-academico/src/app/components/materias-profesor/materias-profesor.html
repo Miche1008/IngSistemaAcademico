@@ -1,0 +1,71 @@
+<div class="container py-4">
+
+<div class="mb-4">
+    <button class="btn btn-light border shadow-sm d-flex align-items-center" (click)="volverAlMenu()">
+      <i class="bi bi-arrow-left-circle me-2 fs-5 text-primary"></i>
+      <span class="fw-semibold">Atrás</span>
+    </button>
+</div>
+
+<h3 class="fw-bold text-dark text-center mb-5">
+  <i class="bi bi-journal-text me-2 text-primary"></i> Materias Asignadas
+</h3>
+
+  <div class="row g-3 mb-4 justify-content-center">
+  <div *ngFor="let materia of materias" class="col-md-4 col-sm-6">
+    <div class="card h-100 shadow-sm border-0 materia-card"
+         [class.selected]="materia.id === materiaSeleccionadaId"
+         (click)="seleccionarMateria(materia.id)">
+      <div class="card-body text-center">
+        <h5 class="card-title materia-title">{{ materia.nombre }}</h5>
+        <p class="card-text materia-code">Código: {{ materia.codigo }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<br>
+
+<div *ngIf="materiaSeleccionadaId !== null" class="card shadow-sm p-3 mb-5">
+
+  <h4 class="mb-3 text-center text-dark fw-bold">
+    <i class="bi bi-people-fill me-2"></i> Estudiantes Matriculados
+  </h4>
+<br>
+  <div class="table-responsive">
+    <table class="table table-striped table-hover align-middle text-center">
+      <thead class="table-primary text-white">
+        <tr>
+          <th class="text-start" style="width: 35%;">Nombre</th>
+          <th style="width:120px;">Nota</th>
+          <th style="width:150px;">Estado</th>
+          <th style="width:120px;">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let estudiante of estudiantesMatriculados; let i = index">
+          <td class="fw-semibold text-start">{{ estudiante.estudianteNombre }}</td>
+          <td>
+            <input type="number" class="form-control form-control-sm"
+                   [formControl]="estudiante.formulario.controls['nota']" />
+          </td>
+          <td>
+            <select class="form-select form-select-sm"
+                    [formControl]="estudiante.formulario.controls['estado']">
+              <option value="">Seleccione</option>
+              <option value="Aprobado">Aprobado</option>
+              <option value="Reprobado">Reprobado</option>
+            </select>
+          </td>
+          <td class="text-center">
+            <button class="btn btn-sm btn-success d-flex align-items-center justify-content-center px-3"
+                    (click)="guardarNota(estudiante, i)">
+              <i class="bi bi-save me-1"></i> Guardar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+

@@ -1,0 +1,95 @@
+.materia-card {
+  background: linear-gradient(135deg, #ffffff, #f8f9fa);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.materia-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+.materia-card.selected {
+  border: 2px solid #0d6efd;
+  box-shadow: 0 6px 15px rgba(13,110,253,0.3);
+}
+
+.materia-title {
+  color: #000000; /* Azul más vivo */
+  font-weight: 600;
+}
+
+.materia-code {
+  color: #495057; /* Gris más oscuro para mejor lectura */
+  font-size: 0.9rem;
+}
+
+.table tbody tr td {
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+  vertical-align: middle; /* Centra verticalmente contenido */
+}
+
+/* Anchos fijos para columnas y ajustes para que el botón no se corra */
+table.table th,
+table.table td {
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
+  vertical-align: middle;
+  white-space: nowrap; /* evita saltos de línea que agrandan celdas */
+}
+
+table.table th:nth-child(1),
+table.table td:nth-child(1) {
+  width: 35%;  /* Nombre */
+  max-width: 35%;
+}
+
+table.table th:nth-child(2),
+table.table td:nth-child(2) {
+  width: 15%;  /* Nota */
+  max-width: 15%;
+}
+
+table.table th:nth-child(3),
+table.table td:nth-child(3) {
+  width: 20%;  /* Estado */
+  max-width: 20%;
+}
+
+table.table th:nth-child(4),
+table.table td:nth-child(4) {
+  width: 120px;  /* Acciones fijo para que botón no se corra */
+  max-width: 120px;
+  text-align: center;
+  padding: 0.3rem 0.5rem; /* reduce padding lateral */
+}
+
+.table-responsive {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.btn-sm.d-flex {
+  gap: 0.3rem; /* Espacio entre icono y texto */
+  margin: 0 auto; /* Centra el botón horizontalmente */
+  display: inline-flex !important; /* Fuerza inline-flex para que mantenga el d-flex */
+  align-items: center;
+  justify-content: center;
+  padding-left: 0.8rem;
+  padding-right: 0.8rem;
+  white-space: nowrap; /* evita ruptura del texto */
+}
+
+.btn-sm.d-flex i {
+  font-size: 1rem; /* Tamaño del icono */
+  line-height: 1;
+}
+
+.table thead th {
+  background-color: #004085; /* azul oscuro */
+  color: white;              /* letras blancas */
+  font-weight: 600;          /* negrita */
+}
+

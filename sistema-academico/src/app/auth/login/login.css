@@ -1,0 +1,106 @@
+/* Fondo general */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 95vh;
+  padding: 2rem 1rem;
+  background: linear-gradient(to right, #2c3e50, #4ca1af);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Caja del login */
+.login-box {
+  background-color: #fff;
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Título */
+.login-box h2 {
+  margin-bottom: 24px;
+  color: #333;
+  text-align: center;
+}
+
+/* Inputs y etiquetas */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  color: #555;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+  border-color: #1f4037;
+  outline: none;
+}
+
+/* Botón de login */
+.login-button {
+  width: 100%;
+  padding: 12px;
+  background-color: #1f4037;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.login-button:hover {
+  background-color: #14532d;
+}
+
+/* Texto de registro */
+.register-text {
+  margin-top: 20px;
+  text-align: center;
+  color: #444;
+}
+
+/* Botón tipo enlace */
+.link-button {
+  background: none;
+  border: none;
+  color: #1f4037;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+  font-size: 14px;
+}
+
+.link-button:hover {
+  color: #14532d;
+}
+
+.alert-message {
+  margin-top: 15px;
+  color: #d32f2f;
+  font-weight: bold;
+}
+
+.unauthorized-msg {
+  color: red;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.form-group {
+  margin-bottom: 25px;
+}

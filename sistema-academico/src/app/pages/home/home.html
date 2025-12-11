@@ -1,0 +1,98 @@
+<div class="container mt-5" *ngIf="isHomeRoute()">
+  <div class="module-title text-center mb-5">
+    <h2 class="display-5 fw-bold gradient-text">Módulos del Sistema Académico</h2>
+    <div class="divider-line mx-auto mt-2"></div>
+  </div>
+
+  <br>
+
+  <div class="row g-4">
+    
+    <!-- Vista Admin -->
+    <ng-container *ngIf="isAdmin()">
+      <div class="col-md-4" (click)="goTo('dashboard')" style="cursor:pointer;">
+        <div class="card text-center p-4">
+          <i class="bi bi-bar-chart-line" style="font-size: 3rem; color: #0d6efd;"></i>
+          <h4 class="mt-3">Dashboard</h4>
+        </div>
+      </div>
+
+      <div class="col-md-4" (click)="goTo('estudiantes')" style="cursor:pointer;">
+        <div class="card text-center p-4">
+          <i class="bi bi-people-fill" style="font-size: 3rem; color: #198754;"></i>
+          <h4 class="mt-3">Estudiantes</h4>
+        </div>
+      </div>
+
+      <div class="col-md-4" (click)="goTo('profesores')" style="cursor:pointer;">
+        <div class="card text-center p-4">
+          <i class="bi bi-person-badge" style="font-size: 3rem; color: #dc3545;"></i>
+          <h4 class="mt-3">Profesores</h4>
+        </div>
+      </div>
+
+      <div class="col-md-4" (click)="goTo('asignar-materias')" style="cursor:pointer;">
+        <div class="card text-center p-4">
+          <i class="bi bi-journal-plus" style="font-size: 3rem; color: #6f42c1;"></i>
+          <h4 class="mt-3">Crear y asignar materias</h4>
+        </div>
+      </div>
+
+      <div class="col-md-4" (click)="goTo('matricula')" style="cursor:pointer;">
+        <div class="card text-center p-4">
+          <i class="bi bi-card-checklist" style="font-size: 3rem; color: #fd7e14;"></i>
+          <h4 class="mt-3">Matrícula</h4>
+        </div>
+      </div>
+
+      <div class="col-md-4" (click)="goTo('especialidades')" style="cursor:pointer;">
+        <div class="card text-center p-4">
+          <i class="bi bi-bookmarks-fill" style="font-size: 3rem; color: #6f42c1;"></i>
+          <h4 class="mt-3">Carreras</h4>
+        </div>
+      </div>
+
+      <div class="col-md-4 mx-auto" (click)="goTo('reportes')" style="cursor:pointer;">
+        <div class="card text-center p-4">
+          <i class="bi bi-file-earmark-bar-graph" style="font-size: 3rem; color: #0dcaf0;"></i>
+          <h4 class="mt-3">Reportes</h4>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- Vista Estudiante -->
+<ng-container *ngIf="isEstudiante()">
+  <div class="w-100 d-flex justify-content-center gap-4">
+    <div class="col-md-4" (click)="goTo('matricula')" style="cursor:pointer;">
+      <div class="card text-center p-4">
+        <i class="bi bi-card-checklist" style="font-size: 3rem; color: #fd7e14;"></i>
+        <h4 class="mt-3">Matrícula</h4>
+      </div>
+    </div>
+
+    <div class="col-md-4" (click)="goTo('reportes')" style="cursor:pointer;">
+      <div class="card text-center p-4">
+        <i class="bi bi-file-earmark-bar-graph" style="font-size: 3rem; color: #0dcaf0;"></i>
+        <h4 class="mt-3">Reportes</h4>
+      </div>
+    </div>
+  </div>
+</ng-container>
+
+    <!-- Vista Profesor -->
+    <ng-container *ngIf="isProfesor()">
+      <div class="w-100 d-flex justify-content-center">
+        <div class="col-md-4" (click)="goTo('materias-profesor')" style="cursor:pointer;">
+          <div class="card text-center p-4">
+            <i class="bi bi-book" style="font-size: 3rem; color: #0dcaf0;"></i>
+            <h4 class="mt-3">Asignación de notas</h4>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>
+
+<div class="container mt-5" *ngIf="!isHomeRoute()">
+  <router-outlet></router-outlet>
+</div>

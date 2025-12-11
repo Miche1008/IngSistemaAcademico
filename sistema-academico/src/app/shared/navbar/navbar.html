@@ -1,0 +1,17 @@
+<nav class="navbar navbar-expand navbar-dark bg-dark px-3">
+  <span class="navbar-brand">
+    <i class="bi bi-mortarboard-fill me-2"></i>
+    Sistema Académico
+  </span>
+
+  <div class="ms-auto" *ngIf="shouldShowLogout">
+    <button
+      type="button"
+      class="btn btn-outline-light d-flex align-items-center"
+      (click)="logout()"
+    >
+      <i class="bi bi-box-arrow-right me-2"></i>
+      Cerrar sesión
+    </button>
+  </div>
+</nav>

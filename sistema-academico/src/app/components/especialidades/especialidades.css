@@ -1,0 +1,9 @@
+.container {
+  max-width: 900px;
+}
+
+.table thead th {
+  background-color: #004085; /* azul oscuro */
+  color: white;              /* letras blancas */
+  font-weight: 600;          /* negrita */
+}

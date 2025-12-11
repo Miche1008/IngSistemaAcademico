@@ -1,0 +1,53 @@
+<div class="mb-4">
+    <button class="btn btn-light border shadow-sm d-flex align-items-center" (click)="volverAlMenu()">
+      <i class="bi bi-arrow-left-circle me-2 fs-5 text-primary"></i>
+      <span class="fw-semibold">Atrás</span>
+    </button>
+</div>
+
+<h1 class="text-center">Dashboard</h1>
+
+<br>
+
+<section>
+  <h3>KPI's</h3>
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card text-white bg-primary mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Total Estudiantes</h5>
+          <p class="card-text">{{ totalEstudiantes }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-white bg-success mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Total Profesores</h5>
+          <p class="card-text">{{ totalProfesores }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-white bg-warning mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Total Materias</h5>
+          <p class="card-text">{{ totalMaterias }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<br>
+
+<section>
+  <h3>Gráfico de Totales</h3>
+  <canvas baseChart
+    [data]="barChartData"
+    [type]="barChartType"
+    [options]="{ responsive: true }"
+    [legend]="true"
+    height="150">
+  </canvas>
+</section>

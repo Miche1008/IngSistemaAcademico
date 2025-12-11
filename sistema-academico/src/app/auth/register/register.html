@@ -1,0 +1,41 @@
+<div class="login-container">
+  <div class="login-box">
+    <h2>Crear cuenta</h2>
+    <form [formGroup]="form" (ngSubmit)="register()">
+
+      <div class="form-group">
+        <input id="nombre" formControlName="Nombre" type="text" placeholder="Nombre completo" />
+      </div>
+
+      <div class="form-group">
+        <input id="email" formControlName="Email" type="email" placeholder="Correo electrónico" />
+      </div>
+
+      <div class="form-group">
+        <input id="username" formControlName="Username" type="text" placeholder="Nombre de usuario" />
+      </div>
+
+      <div class="form-group">
+        <input id="password" formControlName="Password" type="password" placeholder="Contraseña" />
+      </div>
+
+      <div class="form-group">
+        <select id="rol" formControlName="Rol" required>
+          <option value="" disabled selected>Selecciona un rol</option>
+          <option value="Estudiante">Estudiante</option>
+          <option value="Profesor">Profesor</option>
+          <option value="Admin">Admin</option>
+        </select>
+      </div>
+
+      <button class="login-button" type="submit" [disabled]="form.invalid">
+        <i class="bi bi-person-plus me-2"></i> Registrar
+      </button>
+    </form>
+
+    <p class="register-text">
+      ¿Ya tienes cuenta?
+      <a routerLink="/login" class="link-button">Inicia sesión</a>
+    </p>
+  </div>
+</div>
